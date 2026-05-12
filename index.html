@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amisha U | BCA Student Portfolio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins',sans-serif;
+      scroll-behavior:smooth;
+    }
+
+    body{
+      background:#050816;
+      color:white;
+      overflow-x:hidden;
+    }
+
+    body::before{
+      content:'';
+      position:fixed;
+      width:500px;
+      height:500px;
+      background:#7c3aed;
+      filter:blur(180px);
+      top:-100px;
+      left:-100px;
+      z-index:-1;
+      opacity:0.5;
+    }
+
+    body::after{
+      content:'';
+      position:fixed;
+      width:400px;
+      height:400px;
+      background:#06b6d4;
+      filter:blur(180px);
+      bottom:-100px;
+      right:-100px;
+      z-index:-1;
+      opacity:0.5;
+    }
+
+    nav{
+      position:fixed;
+      width:100%;
+      top:0;
+      padding:18px 8%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      background:rgba(5,8,22,0.7);
+      backdrop-filter:blur(12px);
+      z-index:1000;
+    }
+
+    .logo{
+      font-size:28px;
+      font-weight:700;
+      color:#06b6d4;
+    }
+
+    nav ul{
+      display:flex;
+      gap:25px;
+      list-style:none;
+    }
+
+    nav ul li a{
+      text-decoration:none;
+      color:white;
+      transition:0.3s;
+      font-size:15px;
+    }
+
+    nav ul li a:hover{
+      color:#06b6d4;
+    }
+
+    section{
+      padding:100px 8%;
+    }
+
+    /* HERO */
+    .hero{
+      min-height:100vh;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:50px;
+      flex-wrap:wrap;
+    }
+
+    .hero-text{
+      flex:1;
+      animation:none;
+    }
+
+    .hero-text h3{
+      color:#06b6d4;
+      font-size:24px;
+      margin-bottom:10px;
+    }
+
+    .hero-text h1{
+      font-size:68px;
+      line-height:1.1;
+      margin-bottom:15px;
+      background:linear-gradient(to right,#06b6d4,#a855f7);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+    }
+
+    .typing{
+      font-size:28px;
+      color:#c084fc;
+      margin-bottom:20px;
+      font-weight:600;
+    }
+
+    .hero-text p{
+      color:#d1d5db;
+      line-height:1.9;
+      max-width:650px;
+      margin-bottom:30px;
+    }
+
+    .btns{
+      display:flex;
+      gap:15px;
+      flex-wrap:wrap;
+    }
+
+    .btn{
+      padding:13px 28px;
+      border-radius:12px;
+      text-decoration:none;
+      font-weight:600;
+      transition:0.4s;
+    }
+
+    .primary-btn{
+      background:linear-gradient(to right,#06b6d4,#7c3aed);
+      color:white;
+    }
+
+    .secondary-btn{
+      border:2px solid #06b6d4;
+      color:white;
+    }
+
+    .btn:hover{
+      transform:translateY(-5px) scale(1.03);
+      box-shadow:0 10px 30px rgba(6,182,212,0.4);
+    }
+
+    .hero-image{
+      flex:1;
+      display:flex;
+      justify-content:center;
+      animation:none;
+    }
+
+    .hero-image img{
+      width:360px;
+      height:360px;
+      border-radius:30px;
+      object-fit:cover;
+      border:5px solid rgba(255,255,255,0.2);
+      box-shadow:0 0 40px rgba(124,58,237,0.6);
+      animation:none;
+    }
+
+    .title{
+      text-align:center;
+      font-size:42px;
+      margin-bottom:50px;
+      color:#06b6d4;
+    }
+
+    .card{
+      background:rgba(255,255,255,0.06);
+      border:1px solid rgba(255,255,255,0.1);
+      backdrop-filter:blur(12px);
+      border-radius:25px;
+      padding:35px;
+      transition:0.4s;
+    }
+
+    .card:hover{
+      transform:translateY(-8px);
+      box-shadow:0 15px 40px rgba(0,0,0,0.3);
+    }
+
+    .about p{
+      line-height:2;
+      color:#d1d5db;
+    }
+
+    .skills-grid,
+    .contact-grid,
+    .cert-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+      gap:25px;
+    }
+
+    .skill-card h3,
+    .cert-card h3,
+    .contact-card h3{
+      color:#c084fc;
+      margin-bottom:15px;
+    }
+
+    .skill-card ul,
+    .project-card ul{
+      padding-left:20px;
+      line-height:2;
+      color:#d1d5db;
+    }
+
+    .timeline{
+      display:flex;
+      flex-direction:column;
+      gap:25px;
+    }
+
+    .edu-card{
+      border-left:4px solid #06b6d4;
+    }
+
+    .edu-card h3{
+      color:#06b6d4;
+      margin-bottom:10px;
+    }
+
+    .edu-card p{
+      line-height:1.9;
+      color:#d1d5db;
+    }
+
+    .project-card h3{
+      color:#06b6d4;
+      margin-bottom:15px;
+    }
+
+    .cert-card p,
+    .contact-card p{
+      color:#d1d5db;
+      line-height:1.8;
+    }
+
+    .contact-card a{
+      color:white;
+      text-decoration:none;
+      word-break:break-word;
+    }
+
+    footer{
+      text-align:center;
+      padding:25px;
+      background:#020617;
+      color:#9ca3af;
+    }
+
+    .hidden{
+      opacity:1;
+      transform:none;
+      transition:none;
+    }
+
+    .show{
+      opacity:1;
+      transform:none;
+    }
+
+    
+      50%{transform:translateY(-20px);}
+      100%{transform:translateY(0px);}
+    }
+
+    
+      to{
+        opacity:1;
+        transform:translateX(0);
+      }
+    }
+
+    
+      to{
+        opacity:1;
+        transform:translateX(0);
+      }
+    }
+
+    @media(max-width:768px){
+      nav{
+        flex-direction:column;
+        gap:15px;
+      }
+
+      nav ul{
+        flex-wrap:wrap;
+        justify-content:center;
+      }
+
+      .hero{
+        text-align:center;
+        justify-content:center;
+      }
+
+      .hero-text h1{
+        font-size:48px;
+      }
+
+      .hero-image img{
+        width:280px;
+        height:280px;
+      }
+
+      .btns{
+        justify-content:center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">Amisha U</div>
+
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#certificate">Certificate</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+
+    <div class="hero-text">
+      <h3>Hello, I'm</h3>
+      <h1>AMISHA U</h1>
+      <div class="typing">BCA Student</div>
+
+      <p>
+        BCA student with a keen interest in the IT field and emerging technologies. Passionate about programming, cloud computing, problem solving, and continuously improving technical skills through projects and internships.
+      </p>
+
+      <div class="btns">
+        <a href="#contact" class="btn primary-btn">Hire Me</a>
+        <a href="https://github.com/amiudhaya30608-web" target="_blank" class="btn secondary-btn">GitHub</a>
+      </div>
+    </div>
+
+    <div class="hero-image">
+      <!-- ADD PROFILE IMAGE -->
+      <img src="WhatsApp Image 2026-05-12 at 8.23.31 PM.jpeg" alt="Amisha U Profile">
+    </div>
+
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="hidden">
+    <h2 class="title">About Me</h2>
+
+    <div class="card about">
+      <p>
+        To grow in the IT field by gaining practical knowledge and experience, and to develop technical and problem-solving skills to achieve long-term professional goals.
+        I enjoy creating responsive and visually appealing websites while continuously
+        learning modern technologies and programming concepts.
+      </p>
+
+      <br>
+
+      <p>
+        Proficient in the basics of C++, Python, and Data Structures with knowledge of Cloud Computing fundamentals. Quick learner with strong analytical thinking, communication skills, and adaptability to modern technologies.
+      </p>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" class="hidden">
+    <h2 class="title">Technical Skills</h2>
+
+    <div class="skills-grid">
+
+      <div class="card skill-card">
+        <h3>Programming Languages</h3>
+        <ul>
+          <li>C++ (Basics)</li>
+          <li>Python (Basics)</li>
+          <li>HTML5</li>
+          <li>CSS3 & JavaScript</li>
+        </ul>
+      </div>
+
+      <div class="card skill-card">
+        <h3>Tools</h3>
+        <ul>
+          <li>Git</li>
+          <li>GitHub</li>
+          <li>HackerRank</li>
+          <li>VS Code</li>
+        </ul>
+      </div>
+
+      <div class="card skill-card">
+        <h3>Core Skills</h3>
+        <ul>
+          <li>Problem Solving</li>
+          <li>Logical Thinking</li>
+          <li>Cloud Computing Basics</li>
+          <li>Algorithms & Data Structures</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" class="hidden">
+    <h2 class="title">Projects & Activities</h2>
+
+    <div class="card project-card">
+      <h3>Project 01 - Responsive Portfolio Website</h3>
+      <ul>
+        <li>Developed a responsive portfolio using HTML, CSS, and JavaScript.</li>
+        <li>Implemented smooth animations and user-friendly navigation.</li>
+        <li>Designed sections: Home, About, Skills, Projects, Contact.</li>
+        <li>Optimized for mobile and desktop devices.</li>
+      </ul>
+
+      <br>
+
+      <h3>Project 02 - HackerRank Problem Solving</h3>
+      <ul>
+        <li>Solved multiple coding problems on HackerRank covering Data Structures.</li>
+        <li>Implemented solutions using Python.</li>
+        <li>Uploaded and maintained solutions on GitHub for version control.</li>
+        <li>Focused on improving logical thinking and problem-solving skills.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education" class="hidden">
+    <h2 class="title">Education</h2>
+
+    <div class="timeline">
+
+      <div class="card edu-card">
+        <h3>Bachelor of Computer Applications (BCA)</h3>
+        <p>
+          THEIVANAI AMMAL COLLEGE OF WOMEN, VILLUPURAM<br>
+          2026 – Present<br>
+          Expected Graduation on 2028<br>
+          Current CGPA : 7.5 / 10 (Pursuing)
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CERTIFICATE -->
+  <section id="certificate" class="hidden">
+    <h2 class="title">Internships</h2>
+
+    <div class="cert-grid">
+
+      <div class="card cert-card">
+        <h3>HR Intern</h3>
+        <p>
+          <strong>Nexgen Technologies, Pondicherry</strong><br>
+          Nov 13, 2025 – Nov 25, 2025
+        </p>
+
+        <br>
+
+        <p>
+          Supported recruitment processes, coordinated interviews, maintained employee records,
+          and assisted onboarding activities while improving communication and organizational skills.
+        </p>
+      </div>
+
+      <div class="card cert-card">
+        <h3>AI Intern</h3>
+        <p>
+          <strong>CloudLogic Technologies</strong><br>
+          July 27, 2026 – May 15, 2026
+        </p>
+
+        <br>
+
+        <p>
+          Learning Artificial Intelligence, Machine Learning, Python for data analytics,
+          cloud computing concepts, Linux environment, and introductory ML techniques.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="hidden">
+    <h2 class="title">Contact Me</h2>
+
+    <div class="contact-grid">
+
+      <div class="card contact-card">
+        <h3>Phone</h3>
+        <p><a href="tel:8438890320">+91 8438890320</a></p>
+      </div>
+
+      <div class="card contact-card">
+        <h3>Email</h3>
+        <p>
+          <a href="mailto:amiudhaya30608@gmail.com">
+            amiudhaya30608@gmail.com
+          </a>
+        </p>
+      </div>
+
+      <div class="card contact-card">
+        <h3>LinkedIn</h3>
+        <p>
+          <a href="https://linkedin.com/in/amisha-udhayakumar-5b001b3a8" target="_blank">
+            linkedin.com/in/amisha-udhayakumar-5b001b3a8
+          </a>
+        </p>
+      </div>
+
+      <div class="card contact-card">
+        <h3>GitHub</h3>
+        <p>
+          <a href="https://github.com/amiudhaya30608-web" target="_blank">
+            github.com/amiudhaya30608-web
+          </a>
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PERSONAL DETAILS -->
+  <section class="hidden">
+    <h2 class="title">Personal Details</h2>
+
+    <div class="skills-grid">
+
+      <div class="card skill-card">
+        <h3>Languages</h3>
+        <ul>
+          <li>Tamil</li>
+          <li>Tamil</li>
+          <li>English</li>
+        </ul>
+      </div>
+
+      <div class="card skill-card">
+        <h3>Hobbies</h3>
+        <ul>
+          <li>Coding</li>
+          <li>Problem Solving</li>
+          <li>Learning New Technologies</li>
+        </ul>
+      </div>
+
+      <div class="card skill-card">
+        <h3>Location</h3>
+        <ul>
+          <li>Cuddalore, Tamil Nadu</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 Amisha U | BCA Student Portfolio</p>
+  </footer>
+
+  <script>
+    // Scroll Reveal Animation
+    const hiddenElements = document.querySelectorAll('.hidden');
+
+    const observer = new IntersectionObserver((entries)=>{
+      entries.forEach((entry)=>{
+        if(entry.isIntersecting){
+          entry.target.classList.add('show');
+        }
+      });
+    });
+
+    hiddenElements.forEach((el)=>observer.observe(el));
+
+    // Navbar Shadow
+    window.addEventListener('scroll',()=>{
+      const nav = document.querySelector('nav');
+
+      if(window.scrollY > 50){
+        nav.style.boxShadow = '0 10px 30px rgba(0,0,0,0.4)';
+      }else{
+        nav.style.boxShadow = 'none';
+      }
+    });
+  </script>
+
+</body>
+</html>
